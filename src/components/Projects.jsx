@@ -7,14 +7,14 @@ export default function Projects() {
     {
       name: 'padddel',
       description: 'Padel league manager for organizing tournaments and tracking player rankings.',
-      stack: ['React', 'TypeScript', 'Node.js'],
+      stack: ['React', 'TypeScript', 'Node.js', 'Zod', 'Zustand', 'RTK', 'Supabase', 'Vercel'],
       github: 'https://github.com/tomlord90',
       number: '01',
     },
     {
       name: 'cartographer',
-      description: 'Location organizer overlay for Google Maps with list management.',
-      stack: ['React', 'Google Maps API', 'TypeScript'],
+      description: 'Location organizer overlay for Google Maps, allowing users to combine custom filters and tags to saved places.',
+      stack: ['React', 'TypeScript', 'Google Maps API', 'Supabase', 'Vercel'],
       github: 'https://github.com/tomlord90',
       number: '02',
     },
@@ -80,8 +80,7 @@ export default function Projects() {
                 <motion.div
                   whileHover={{ x: 16, scale: 1.01 }}
                   transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ marginLeft: `${index * 2}rem` }}
-                  className="relative"
+                  className={`relative ${index === 1 ? 'lg:ml-8' : ''} ${index === 2 ? 'lg:ml-16' : ''}`}
                 >
                   {/* Large background number */}
                   <span className="absolute -left-4 md:-left-8 top-1/2 -translate-y-1/2 font-mono text-[8rem] md:text-[12rem] font-bold text-cream-900/30 leading-none pointer-events-none select-none">
@@ -132,54 +131,61 @@ export default function Projects() {
         <FadeIn delay={0.5}>
           <div className="mt-32 pt-16 border-t border-cream-800/10">
             <div className="grid lg:grid-cols-12 gap-12 items-start">
-              {/* Left - Title */}
+              {/* Left - Title with creative typography */}
               <div className="lg:col-span-5">
-                <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-4">
+                <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-6">
                   Beyond the code
                 </p>
-                <h3 className="font-serif text-3xl md:text-4xl text-cream-300 leading-tight mb-4">
-                  When I'm not
-                  <br />
-                  <span className="text-mustard-400 italic">building</span>
+                <h3 className="font-serif text-3xl md:text-4xl text-cream-300 leading-tight mb-2">
+                  Off the
+                </h3>
+                <h3 className="font-serif text-3xl md:text-4xl text-mustard-400 italic leading-tight mb-6">
+                  clock
                 </h3>
                 <p className="text-cream-600 leading-relaxed">
-                  I explore creative pursuits and stay active with sports and hobbies.
+                  <span className="text-cream-400">Sports.</span>{' '}
+                  <span className="text-cream-500">Creative pursuits.</span>{' '}
+                  <span className="text-cream-600 italic">Staying curious.</span>
                 </p>
               </div>
 
-              {/* Right - Scattered hobbies */}
-              <div className="lg:col-span-7 relative min-h-[200px]">
-                {hobbies.map((hobby, i) => {
-                  // Create scattered positions
-                  const positions = [
-                    { top: '0%', left: '5%' },
-                    { top: '15%', left: '45%' },
-                    { top: '5%', left: '75%' },
-                    { top: '50%', left: '15%' },
-                    { top: '45%', left: '55%' },
-                    { top: '70%', left: '35%' },
-                    { top: '65%', left: '70%' },
-                  ];
-                  const pos = positions[i] || { top: '50%', left: '50%' };
+              {/* Right - Scrolling ticker */}
+              <div className="lg:col-span-7 overflow-hidden">
+                {/* Marquee effect */}
+                <div className="py-4">
+                  <motion.div
+                    animate={{ x: ['0%', '-50%'] }}
+                    transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
+                    className="flex gap-4"
+                  >
+                    {[...hobbies, ...hobbies].map((hobby, i) => (
+                      <span
+                        key={i}
+                        className="tag whitespace-nowrap"
+                      >
+                        {hobby}
+                      </span>
+                    ))}
+                  </motion.div>
+                </div>
 
-                  return (
-                    <motion.span
-                      key={hobby}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      whileInView={{ opacity: 1, scale: 1 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.6 + i * 0.1, duration: 0.5 }}
-                      whileHover={{ scale: 1.1 }}
-                      className="absolute font-mono text-sm text-cream-500 hover:text-cream-300 transition-colors cursor-default"
-                      style={{
-                        top: pos.top,
-                        left: pos.left,
-                      }}
-                    >
-                      {hobby}
-                    </motion.span>
-                  );
-                })}
+                {/* Reverse marquee */}
+                <div className="py-4">
+                  <motion.div
+                    animate={{ x: ['-50%', '0%'] }}
+                    transition={{ duration: 25, repeat: Infinity, ease: 'linear' }}
+                    className="flex gap-4"
+                  >
+                    {[...hobbies].reverse().concat([...hobbies].reverse()).map((hobby, i) => (
+                      <span
+                        key={i}
+                        className="tag whitespace-nowrap"
+                      >
+                        {hobby}
+                      </span>
+                    ))}
+                  </motion.div>
+                </div>
               </div>
             </div>
           </div>

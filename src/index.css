@@ -32,8 +32,8 @@
   }
 
   body:not(.dark) {
-    background-color: #fefdfb;
-    color: #0a0a08;
+    background-color: #fdf9f0;
+    color: #1a1a18;
   }
 
   section[id] {
@@ -240,27 +240,175 @@
   }
 }
 
-/* Light mode */
+/* ========================================
+   LIGHT MODE OVERRIDES
+   ======================================== */
+
+/* Light mode - Background & Text colors */
+body:not(.dark) {
+  --text-primary: #1a1a18;
+  --text-secondary: #3d3d3a;
+  --text-muted: #6b6b66;
+  --text-faint: #9a9a94;
+  --bg-surface: #fdf9f0;
+  --bg-elevated: #ffffff;
+}
+
+/* Cards */
 body:not(.dark) .card {
-  @apply bg-white border-surface/5;
+  background-color: #ffffff;
+  border-color: rgba(26, 26, 24, 0.08);
 }
 
+body:not(.dark) .card:hover {
+  border-color: rgba(26, 26, 24, 0.15);
+}
+
+/* Tags */
 body:not(.dark) .tag {
-  @apply bg-surface/5 border-surface/10 text-surface/60;
+  background-color: rgba(26, 26, 24, 0.05);
+  border-color: rgba(26, 26, 24, 0.1);
+  color: #3d3d3a;
 }
 
+/* Buttons */
 body:not(.dark) .btn-primary {
-  @apply bg-surface text-cream-100;
+  background-color: #1a1a18;
+  color: #fdf9f0;
+}
+
+body:not(.dark) .btn-primary:hover {
+  background-color: #2d2d2a;
 }
 
 body:not(.dark) .btn-secondary {
-  @apply border-surface/10 text-surface/80 hover:bg-surface/5;
+  border-color: rgba(26, 26, 24, 0.15);
+  color: #3d3d3a;
 }
 
+body:not(.dark) .btn-secondary:hover {
+  background-color: rgba(26, 26, 24, 0.05);
+}
+
+/* Text gradients */
 body:not(.dark) .text-gradient {
-  background-image: linear-gradient(135deg, #0a0a08 0%, #7f5b34 100%);
+  background-image: linear-gradient(135deg, #1a1a18 0%, #7f5b34 100%);
 }
 
+/* Scrollbar */
 body:not(.dark) ::-webkit-scrollbar-thumb {
-  background: rgba(10, 10, 8, 0.15);
+  background: rgba(26, 26, 24, 0.15);
+}
+
+body:not(.dark) ::-webkit-scrollbar-thumb:hover {
+  background: rgba(26, 26, 24, 0.25);
+}
+
+body:not(.dark) * {
+  scrollbar-color: rgba(26, 26, 24, 0.15) transparent;
+}
+
+/* Grid & Dot patterns */
+body:not(.dark) .grid-pattern {
+  background-image:
+    linear-gradient(rgba(26, 26, 24, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 26, 24, 0.04) 1px, transparent 1px);
+}
+
+body:not(.dark) .dot-pattern {
+  background-image: radial-gradient(rgba(26, 26, 24, 0.08) 1px, transparent 1px);
+}
+
+/* Gradient orbs - lighter in light mode */
+body:not(.dark) .orb-terracotta {
+  background: radial-gradient(circle, rgba(242, 114, 52, 0.08) 0%, transparent 70%);
+}
+
+body:not(.dark) .orb-olive {
+  background: radial-gradient(circle, rgba(127, 143, 79, 0.08) 0%, transparent 70%);
+}
+
+body:not(.dark) .orb-mustard {
+  background: radial-gradient(circle, rgba(236, 176, 8, 0.08) 0%, transparent 70%);
+}
+
+/* Horizontal rules */
+body:not(.dark) .hr {
+  background-image: linear-gradient(to right, transparent, rgba(26, 26, 24, 0.1), transparent);
+}
+
+body:not(.dark) .hr-solid {
+  background-color: rgba(26, 26, 24, 0.1);
+}
+
+/* ========================================
+   LIGHT MODE - Tailwind Color Overrides
+   ======================================== */
+
+/* Cream colors become dark in light mode */
+body:not(.dark) .text-cream-100 { color: #1a1a18; }
+body:not(.dark) .text-cream-200 { color: #2d2d2a; }
+body:not(.dark) .text-cream-300 { color: #3d3d3a; }
+body:not(.dark) .text-cream-400 { color: #4d4d4a; }
+body:not(.dark) .text-cream-500 { color: #5d5d5a; }
+body:not(.dark) .text-cream-600 { color: #6b6b66; }
+body:not(.dark) .text-cream-700 { color: #8a8a84; }
+body:not(.dark) .text-cream-800 { color: #a8a8a2; }
+body:not(.dark) .text-cream-900 { color: #c8c8c2; }
+
+/* Background colors */
+body:not(.dark) .bg-cream-900\/5 { background-color: rgba(26, 26, 24, 0.05); }
+body:not(.dark) .bg-cream-900\/10 { background-color: rgba(26, 26, 24, 0.1); }
+
+/* Border colors */
+body:not(.dark) .border-cream-800\/5 { border-color: rgba(26, 26, 24, 0.05); }
+body:not(.dark) .border-cream-800\/10 { border-color: rgba(26, 26, 24, 0.1); }
+body:not(.dark) .border-cream-800\/20 { border-color: rgba(26, 26, 24, 0.15); }
+body:not(.dark) .border-cream-900\/10 { border-color: rgba(26, 26, 24, 0.1); }
+
+/* Surface colors */
+body:not(.dark) .bg-surface { background-color: #fdf9f0; }
+body:not(.dark) .bg-surface\/50 { background-color: rgba(253, 249, 240, 0.5); }
+body:not(.dark) .bg-surface\/80 { background-color: rgba(253, 249, 240, 0.8); }
+body:not(.dark) .bg-surface-elevated { background-color: #ffffff; }
+body:not(.dark) .bg-surface-elevated\/30 { background-color: rgba(255, 255, 255, 0.3); }
+body:not(.dark) .bg-surface-elevated\/50 { background-color: rgba(255, 255, 255, 0.5); }
+
+/* Accent colors stay the same but slightly adjusted for light bg */
+body:not(.dark) .text-terracotta-400 { color: #e05a1c; }
+body:not(.dark) .text-terracotta-500 { color: #d04a0c; }
+body:not(.dark) .bg-terracotta-500 { background-color: #e05a1c; }
+body:not(.dark) .bg-terracotta-400 { background-color: #f27234; }
+body:not(.dark) .bg-terracotta-500\/10 { background-color: rgba(224, 90, 28, 0.1); }
+
+body:not(.dark) .text-olive-400 { color: #6b7a42; }
+body:not(.dark) .text-olive-500 { color: #5a6838; }
+body:not(.dark) .bg-olive-400 { background-color: #7f8f4f; }
+body:not(.dark) .bg-olive-500 { background-color: #6b7a42; }
+
+body:not(.dark) .text-mustard-400 { color: #d9a007; }
+body:not(.dark) .text-mustard-500 { color: #c89500; }
+
+/* Placeholder colors */
+body:not(.dark) .placeholder-cream-800::placeholder { color: #a8a8a2; }
+
+/* Focus states */
+body:not(.dark) .focus\:border-terracotta-400:focus { border-color: #e05a1c; }
+body:not(.dark) .focus\:border-cream-600:focus { border-color: #6b6b66; }
+
+/* Hover states */
+body:not(.dark) .hover\:text-cream-100:hover { color: #1a1a18; }
+body:not(.dark) .hover\:text-cream-200:hover { color: #2d2d2a; }
+body:not(.dark) .hover\:text-cream-300:hover { color: #3d3d3a; }
+body:not(.dark) .hover\:text-cream-400:hover { color: #4d4d4a; }
+body:not(.dark) .hover\:bg-terracotta-400:hover { background-color: #f27234; }
+
+body:not(.dark) .group-hover\:text-cream-100 { color: #1a1a18; }
+body:not(.dark) .group-hover\:text-cream-300 { color: #3d3d3a; }
+body:not(.dark) .group-hover\:text-terracotta-400 { color: #e05a1c; }
+body:not(.dark) .group-hover\:text-olive-400 { color: #6b7a42; }
+
+/* Navbar background for light mode */
+body:not(.dark) nav {
+  --nav-bg: rgba(253, 249, 240, 0.9);
 }

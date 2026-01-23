@@ -7,8 +7,10 @@ export default function Navbar({ darkMode, toggleTheme, scrollToSection }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { scrollY } = useScroll();
 
-  const navBg = useTransform(scrollY, [0, 100], ['rgba(10, 10, 8, 0)', 'rgba(10, 10, 8, 0.9)']);
-  const navBorder = useTransform(scrollY, [0, 100], ['rgba(250, 243, 224, 0)', 'rgba(250, 243, 224, 0.05)']);
+  // Dynamic background based on dark mode
+  const darkBg = useTransform(scrollY, [0, 100], ['rgba(10, 10, 8, 0)', 'rgba(10, 10, 8, 0.95)']);
+  const lightBg = useTransform(scrollY, [0, 100], ['rgba(253, 249, 240, 0)', 'rgba(253, 249, 240, 0.95)']);
+  const navBorder = useTransform(scrollY, [0, 100], ['rgba(0, 0, 0, 0)', 'rgba(0, 0, 0, 0.05)']);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -39,12 +41,12 @@ export default function Navbar({ darkMode, toggleTheme, scrollToSection }) {
     <>
       <motion.nav
         style={{
-          backgroundColor: navBg,
+          backgroundColor: darkMode ? darkBg : lightBg,
           borderBottomColor: navBorder,
         }}
         className="fixed top-0 left-0 right-0 z-50 border-b blur-backdrop"
       >
-        <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24">
+        <div className="max-w-[1400px] mx-auto px-4 sm:px-6 md:px-12 lg:px-24">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <motion.button
@@ -94,7 +96,7 @@ export default function Navbar({ darkMode, toggleTheme, scrollToSection }) {
             </div>
 
             {/* Right side */}
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               {/* Theme toggle */}
               <motion.button
                 onClick={toggleTheme}
@@ -152,7 +154,7 @@ export default function Navbar({ darkMode, toggleTheme, scrollToSection }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setIsMobileMenuOpen(false)}
-              className="fixed inset-0 bg-surface/80 blur-backdrop z-40 md:hidden"
+              className={`fixed inset-0 z-40 md:hidden blur-backdrop ${darkMode ? 'bg-surface/80' : 'bg-white/80'}`}
             />
 
             {/* Menu */}
@@ -161,7 +163,7 @@ export default function Navbar({ darkMode, toggleTheme, scrollToSection }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
               transition={{ duration: 0.2 }}
-              className="fixed top-16 left-0 right-0 z-50 bg-surface-elevated border-b border-cream-800/10 md:hidden"
+              className={`fixed top-16 left-0 right-0 z-50 border-b md:hidden ${darkMode ? 'bg-surface-elevated border-cream-800/10' : 'bg-white border-gray-200'}`}
             >
               <div className="px-6 py-4 space-y-1">
                 {navLinks.map((link, i) => (

@@ -18,7 +18,7 @@ export default function Hero({ scrollToSection }) {
     <section
       ref={containerRef}
       id="hero"
-      className="min-h-screen relative overflow-hidden"
+      className="min-h-screen relative overflow-hidden pt-16"
     >
       {/* Background grid */}
       <div className="absolute inset-0 grid-pattern opacity-40" />
@@ -26,11 +26,11 @@ export default function Hero({ scrollToSection }) {
       {/* Floating orbs */}
       <motion.div
         style={{ y: useTransform(scrollYProgress, [0, 1], [0, -200]) }}
-        className="absolute top-[10%] right-[5%] w-[400px] h-[400px] orb-terracotta opacity-50"
+        className="absolute top-[10%] right-[5%] w-[200px] h-[200px] md:w-[400px] md:h-[400px] orb-terracotta opacity-50"
       />
       <motion.div
         style={{ y: useTransform(scrollYProgress, [0, 1], [0, -100]) }}
-        className="absolute bottom-[20%] left-[10%] w-[300px] h-[300px] orb-olive opacity-40"
+        className="absolute bottom-[20%] left-[5%] md:left-[10%] w-[150px] h-[150px] md:w-[300px] md:h-[300px] orb-olive opacity-40"
       />
 
       {/* Main content */}
@@ -38,31 +38,14 @@ export default function Hero({ scrollToSection }) {
         style={{ opacity, scale }}
         className="relative z-10 min-h-screen flex flex-col"
       >
-        {/* Top bar */}
-        <div className="px-6 md:px-12 lg:px-24 py-8">
-          <div className="flex items-center justify-between">
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
-              className="flex items-center gap-4"
-            >
-              <img
-                src="/tom.jpg"
-                alt="Tom Lord"
-                className="w-12 h-12 rounded-full object-cover grayscale"
-              />
-              <div>
-                <p className="font-display text-cream-200 text-sm">Tom Lord</p>
-                <p className="font-mono text-[10px] text-cream-700 uppercase tracking-wider">Engineer</p>
-              </div>
-            </motion.div>
-
+        {/* Top bar - Available status only (profile is in navbar) */}
+        <div className="px-4 sm:px-6 md:px-12 lg:px-24 py-6 md:py-8">
+          <div className="flex items-center justify-end">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 0.5, duration: 0.8 }}
-              className="hidden md:flex items-center gap-2"
+              className="flex items-center gap-2"
             >
               <span className="relative flex h-2 w-2">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-olive-400 opacity-75"></span>
@@ -74,25 +57,25 @@ export default function Hero({ scrollToSection }) {
         </div>
 
         {/* Giant typography section */}
-        <div className="flex-1 flex flex-col justify-center px-6 md:px-12 lg:px-24">
+        <div className="flex-1 flex flex-col justify-center px-4 sm:px-6 md:px-12 lg:px-24">
           {/* Large display name */}
           <div className="overflow-hidden">
             <motion.h1
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif text-[clamp(4rem,20vw,16rem)] leading-[0.85] tracking-tighter text-cream-100"
+              className="font-serif text-[clamp(3rem,15vw,16rem)] leading-[0.85] tracking-tighter text-cream-100"
             >
               Full
             </motion.h1>
           </div>
 
-          <div className="overflow-hidden flex items-baseline gap-4 md:gap-8">
+          <div className="overflow-hidden flex flex-wrap items-baseline gap-2 md:gap-4 lg:gap-8">
             <motion.span
               initial={{ y: '100%' }}
               animate={{ y: 0 }}
               transition={{ duration: 1.2, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              className="font-serif text-[clamp(4rem,20vw,16rem)] leading-[0.85] tracking-tighter text-cream-100"
+              className="font-serif text-[clamp(3rem,15vw,16rem)] leading-[0.85] tracking-tighter text-cream-100"
             >
               Stack
             </motion.span>
@@ -100,7 +83,7 @@ export default function Hero({ scrollToSection }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.8 }}
-              className="font-mono text-sm md:text-base text-terracotta-400 uppercase tracking-wider"
+              className="font-mono text-xs sm:text-sm md:text-base text-terracotta-400 uppercase tracking-wider"
             >
               Developer
             </motion.span>
@@ -111,9 +94,9 @@ export default function Hero({ scrollToSection }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 0.8 }}
-            className="mt-12 max-w-md"
+            className="mt-8 md:mt-12 max-w-md"
           >
-            <p className="text-cream-500 leading-relaxed">
+            <p className="text-cream-500 leading-relaxed text-sm sm:text-base">
               Building digital experiences with
               <span className="text-cream-200"> Java</span>,
               <span className="text-cream-200"> TypeScript</span>, and a decade of
@@ -126,17 +109,17 @@ export default function Hero({ scrollToSection }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.8 }}
-            className="mt-8 flex items-center gap-6"
+            className="mt-6 md:mt-8 flex flex-wrap items-center gap-4 md:gap-6"
           >
             <motion.button
               onClick={() => scrollToSection('work')}
               whileHover={{ x: 4 }}
               className="group flex items-center gap-3 text-cream-300 hover:text-cream-100 transition-colors"
             >
-              <span className="font-medium">See my work</span>
+              <span className="font-medium text-sm sm:text-base">See my work</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </motion.button>
-            <span className="w-px h-6 bg-cream-800" />
+            <span className="w-px h-6 bg-cream-800 hidden sm:block" />
             <motion.button
               onClick={() => scrollToSection('contact')}
               whileHover={{ x: 4 }}
@@ -147,17 +130,17 @@ export default function Hero({ scrollToSection }) {
           </motion.div>
         </div>
 
-        {/* Bottom section with large year */}
-        <div className="px-6 md:px-12 lg:px-24 py-12">
+        {/* Bottom section with large stats */}
+        <div className="px-4 sm:px-6 md:px-12 lg:px-24 py-8 md:py-12">
           <div className="flex items-end justify-between">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.5, duration: 1 }}
-              className="font-mono text-[clamp(3rem,10vw,8rem)] text-cream-900 leading-none"
+              className="font-mono text-[clamp(2rem,8vw,8rem)] text-cream-900 leading-none"
             >
               10+
-              <span className="block text-xs text-cream-700 mt-2 uppercase tracking-wider">Years</span>
+              <span className="block text-[10px] sm:text-xs text-cream-700 mt-2 uppercase tracking-wider">Years</span>
             </motion.div>
 
             <motion.button
@@ -180,16 +163,16 @@ export default function Hero({ scrollToSection }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.5, duration: 1 }}
-              className="text-right font-mono text-[clamp(3rem,10vw,8rem)] text-cream-900 leading-none"
+              className="text-right font-mono text-[clamp(2rem,8vw,8rem)] text-cream-900 leading-none"
             >
-              50+
-              <span className="block text-xs text-cream-700 mt-2 uppercase tracking-wider">Projects</span>
+              4
+              <span className="block text-[10px] sm:text-xs text-cream-700 mt-2 uppercase tracking-wider">Industries</span>
             </motion.div>
           </div>
         </div>
       </motion.div>
 
-      {/* Vertical text on side */}
+      {/* Vertical text on side - hidden on mobile */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

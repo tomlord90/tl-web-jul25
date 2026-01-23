@@ -42,7 +42,7 @@ export default function Contact() {
       <div className="max-w-[1400px] mx-auto px-6 md:px-12 lg:px-24 relative z-10">
         {/* Large section title */}
         <FadeIn>
-          <div className="mb-24">
+          <div className="mb-16 md:mb-24">
             <div className="overflow-hidden">
               <motion.h2
                 initial={{ y: '100%' }}
@@ -54,13 +54,13 @@ export default function Contact() {
                 Let's
               </motion.h2>
             </div>
-            <div className="overflow-hidden flex items-baseline gap-4">
+            <div className="overflow-hidden">
               <motion.span
                 initial={{ y: '100%' }}
                 whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif text-[clamp(3rem,12vw,10rem)] leading-[0.9] tracking-tight text-cream-200 italic"
+                className="font-serif text-[clamp(3rem,12vw,10rem)] leading-[0.9] tracking-tight text-cream-200 italic block"
               >
                 connect
               </motion.span>
@@ -68,10 +68,11 @@ export default function Contact() {
           </div>
         </FadeIn>
 
-        <div className="grid lg:grid-cols-12 gap-16">
-          {/* Left column - Large text and links */}
+        {/* Two column layout */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24">
+          {/* Left column - Message and contact links */}
           <FadeIn delay={0.2}>
-            <div className="lg:col-span-5">
+            <div>
               <p className="text-cream-500 text-lg md:text-xl leading-relaxed mb-12">
                 I'm always interested in hearing about new projects,
                 creative ideas, or opportunities to be part of something
@@ -79,19 +80,19 @@ export default function Contact() {
               </p>
 
               {/* Contact methods - Large format */}
-              <div className="space-y-6">
+              <div className="space-y-4">
                 <motion.a
                   href="mailto:hey@tomlord.dev"
                   whileHover={{ x: 8 }}
                   className="group flex items-center justify-between py-4 border-b border-cream-800/10"
                 >
                   <div className="flex items-center gap-4">
-                    <Mail className="w-5 h-5 text-terracotta-400" />
-                    <span className="font-serif text-2xl md:text-3xl text-cream-300 group-hover:text-cream-100 transition-colors">
+                    <Mail className="w-5 h-5 text-terracotta-400 flex-shrink-0" />
+                    <span className="font-serif text-xl md:text-2xl lg:text-3xl text-cream-300 group-hover:text-cream-100 transition-colors">
                       hey@tomlord.dev
                     </span>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 text-cream-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowUpRight className="w-5 h-5 text-cream-600 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                 </motion.a>
 
                 <motion.a
@@ -102,12 +103,12 @@ export default function Contact() {
                   className="group flex items-center justify-between py-4 border-b border-cream-800/10"
                 >
                   <div className="flex items-center gap-4">
-                    <Linkedin className="w-5 h-5 text-olive-400" />
-                    <span className="font-serif text-2xl md:text-3xl text-cream-300 group-hover:text-cream-100 transition-colors">
+                    <Linkedin className="w-5 h-5 text-olive-400 flex-shrink-0" />
+                    <span className="font-serif text-xl md:text-2xl lg:text-3xl text-cream-300 group-hover:text-cream-100 transition-colors">
                       LinkedIn
                     </span>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 text-cream-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowUpRight className="w-5 h-5 text-cream-600 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                 </motion.a>
 
                 <motion.a
@@ -118,12 +119,12 @@ export default function Contact() {
                   className="group flex items-center justify-between py-4 border-b border-cream-800/10"
                 >
                   <div className="flex items-center gap-4">
-                    <Github className="w-5 h-5 text-mustard-400" />
-                    <span className="font-serif text-2xl md:text-3xl text-cream-300 group-hover:text-cream-100 transition-colors">
+                    <Github className="w-5 h-5 text-mustard-400 flex-shrink-0" />
+                    <span className="font-serif text-xl md:text-2xl lg:text-3xl text-cream-300 group-hover:text-cream-100 transition-colors">
                       GitHub
                     </span>
                   </div>
-                  <ArrowUpRight className="w-5 h-5 text-cream-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  <ArrowUpRight className="w-5 h-5 text-cream-600 opacity-0 group-hover:opacity-100 transition-opacity flex-shrink-0" />
                 </motion.a>
               </div>
             </div>
@@ -131,13 +132,13 @@ export default function Contact() {
 
           {/* Right column - Form */}
           <FadeIn delay={0.3}>
-            <div className="lg:col-span-7">
+            <div>
               <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-8">
                 Or send a message
               </p>
 
-              <form onSubmit={handleSubmit} className="space-y-8">
-                <div className="grid md:grid-cols-2 gap-8">
+              <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
                     <label htmlFor="name" className="block text-cream-600 text-sm mb-2">
                       Name
@@ -217,7 +218,7 @@ export default function Contact() {
                   disabled={state.submitting}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="group inline-flex items-center gap-3 px-8 py-4 bg-terracotta-500 hover:bg-terracotta-400 text-white rounded-full transition-colors"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-terracotta-500 hover:bg-terracotta-400 text-white rounded-full transition-colors mt-4"
                 >
                   {state.submitting ? (
                     <>
@@ -244,13 +245,13 @@ export default function Contact() {
         <FadeIn delay={0.5}>
           <div className="mt-32 pt-12 border-t border-cream-800/10">
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-              <div className="flex items-center gap-8">
+              <div className="flex flex-col md:flex-row items-center gap-4 md:gap-8">
                 <p className="text-cream-700 text-sm">
                   Designed & built in Valencia, Spain
                 </p>
-                <span className="text-cream-800">·</span>
+                <span className="hidden md:block text-cream-800">·</span>
                 <p className="font-mono text-xs text-cream-800">
-                  2024 — Present
+                  1990 — Present
                 </p>
               </div>
 

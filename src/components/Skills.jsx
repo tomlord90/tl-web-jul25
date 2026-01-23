@@ -1,4 +1,4 @@
-import { Mail, Linkedin, Github, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Linkedin, Github, MapPin } from 'lucide-react';
 import FadeIn from './animations/FadeIn';
 import { motion } from 'framer-motion';
 
@@ -7,26 +7,32 @@ export default function Skills() {
     {
       title: 'Frontend',
       number: '01',
-      skills: ['TypeScript', 'React', 'Next.js', 'Redux', 'Tailwind', 'Jest'],
+      skills: ['TypeScript', 'React', 'Angular', 'Redux Toolkit', 'MUI', 'AG Grid', 'i18n', 'Tailwind', 'OpenAPI Codegen', 'VisualForce'],
       accent: 'terracotta',
     },
     {
       title: 'Backend',
       number: '02',
-      skills: ['Java', 'Spring Boot', 'Kotlin', 'PostgreSQL', 'Kafka'],
+      skills: ['Java', 'Kotlin', 'Spring Boot', 'Liquibase', 'Keycloak', 'API Gateway', 'Salesforce', 'Apex', 'Swagger', 'Lombok', 'Bugsnag'],
       accent: 'olive',
     },
     {
-      title: 'Infra',
+      title: 'Testing',
       number: '03',
-      skills: ['Docker', 'Kubernetes', 'CI/CD', 'AWS'],
+      skills: ['Jest', 'Playwright', 'React Testing Library', 'MSW', 'Selenium', 'Jasmine', 'JUnit', 'Mockito'],
       accent: 'mustard',
     },
     {
-      title: 'Method',
+      title: 'DevOps',
       number: '04',
-      skills: ['DDD', 'TDD', 'Agile', 'Hexagonal'],
+      skills: ['Docker', 'K8s', 'Jenkins', 'Git', 'Heroku', 'Travis CI', 'GitLab CI', 'Logstash', 'Kibana', 'Rundeck'],
       accent: 'cream',
+    },
+    {
+      title: 'Method',
+      number: '05',
+      skills: ['DDD', 'TDD', 'OOP', 'Agile', 'N-layer', 'Functional', 'Hexagonal'],
+      accent: 'terracotta',
     },
   ];
 
@@ -70,7 +76,7 @@ export default function Skills() {
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
                 className="font-serif text-[clamp(3rem,12vw,10rem)] leading-[0.9] tracking-tight text-cream-200"
               >
-                What I
+                Tech
               </motion.h2>
             </div>
             <div className="overflow-hidden flex items-baseline gap-4">
@@ -79,18 +85,9 @@ export default function Skills() {
                 whileInView={{ y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-                className="font-serif text-[clamp(3rem,12vw,10rem)] leading-[0.9] tracking-tight text-cream-200 italic"
+                className="font-serif text-[clamp(3rem,12vw,10rem)] leading-[0.9] tracking-tight text-terracotta-400 italic"
               >
-                work
-              </motion.span>
-              <motion.span
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.6 }}
-                className="font-mono text-sm text-terracotta-400 uppercase tracking-wider"
-              >
-                with
+                stack
               </motion.span>
             </div>
           </div>
@@ -144,7 +141,7 @@ export default function Skills() {
         </div>
 
         {/* Bottom section with two columns */}
-        <div className="mt-24 grid lg:grid-cols-2 gap-16">
+        <div className="mt-24 grid lg:grid-cols-2 gap-16 lg:gap-24">
           {/* Left - Philosophy */}
           <FadeIn delay={0.5}>
             <div>
@@ -161,43 +158,48 @@ export default function Skills() {
             </div>
           </FadeIn>
 
-          {/* Right - Languages & Location */}
+          {/* Right - Languages & Info */}
           <FadeIn delay={0.6}>
-            <div className="space-y-12">
+            <div className="space-y-10">
               {/* Languages */}
               <div>
-                <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-6">
+                <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-4">
                   Languages
                 </p>
-                <div className="flex flex-wrap gap-4">
+                <div className="grid grid-cols-2 gap-3">
                   {languages.map((lang) => (
                     <div
                       key={lang.name}
-                      className="flex items-center gap-2 text-cream-400"
+                      className="flex items-center gap-3 text-cream-400"
                     >
-                      <span className="text-lg">{lang.flag}</span>
-                      <span className="text-sm">{lang.name}</span>
-                      <span className="text-cream-700 text-xs">({lang.level})</span>
+                      <span className="text-xl">{lang.flag}</span>
+                      <div>
+                        <span className="text-sm block">{lang.name}</span>
+                        <span className="text-cream-700 text-xs">{lang.level}</span>
+                      </div>
                     </div>
                   ))}
                 </div>
               </div>
 
-              {/* Location & Connect */}
-              <div className="flex flex-wrap gap-8">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-3">
-                    Based in
-                  </p>
-                  <div className="flex items-center gap-2">
-                    <MapPin className="w-4 h-4 text-terracotta-400" />
-                    <span className="text-cream-300">Valencia, Spain</span>
+              {/* Location */}
+              <div>
+                <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-4">
+                  Based in
+                </p>
+                <div className="flex items-center gap-3">
+                  <MapPin className="w-5 h-5 text-terracotta-400" />
+                  <div>
+                    <span className="text-cream-300 block">Valencia, Spain</span>
+                    <span className="text-cream-700 text-xs">EU & British Citizenship</span>
                   </div>
-                  <p className="text-cream-700 text-xs mt-1 ml-6">EU & British Citizenship</p>
                 </div>
+              </div>
 
+              {/* Connect & Status */}
+              <div className="flex flex-wrap items-start justify-between gap-6">
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-3">
+                  <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-4">
                     Connect
                   </p>
                   <div className="flex gap-4">
@@ -220,7 +222,10 @@ export default function Skills() {
                   </div>
                 </div>
 
-                <div className="flex items-end">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-wider text-cream-700 mb-4">
+                    Status
+                  </p>
                   <span className="inline-flex items-center gap-2 text-olive-400 text-sm">
                     <span className="relative flex h-2 w-2">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-olive-400 opacity-75"></span>

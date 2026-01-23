@@ -7,8 +7,8 @@ export default function Experience() {
     {
       company: 'ERNI',
       role: 'Senior Full-Stack Engineer',
-      period: 'Now',
-      year: '2023',
+      period: 'Sep 2025 — Present',
+      year: '2025',
       description: 'Medical diagnostics platform for healthcare professionals.',
       impact: 'Leading architecture decisions and mentoring junior developers.',
       image: '/erni.png',
@@ -18,7 +18,7 @@ export default function Experience() {
     {
       company: 'Azeti',
       role: 'Full-Stack MES Engineer',
-      period: '2021 — 2023',
+      period: 'Dec 2021 — Jul 2025',
       year: '2021',
       description: 'Manufacturing execution system for industrial copper recycling.',
       impact: 'Built real-time IoT dashboards and REST APIs.',
@@ -29,7 +29,7 @@ export default function Experience() {
     {
       company: 'Netcetera',
       role: 'Java Engineer',
-      period: '2019 — 2021',
+      period: 'May 2019 — Dec 2021',
       year: '2019',
       description: 'Secure payment processing for financial institutions.',
       impact: 'Payment gateway integrations with PCI DSS compliance.',
@@ -40,7 +40,7 @@ export default function Experience() {
     {
       company: 'Propertybase',
       role: 'Salesforce Engineer',
-      period: '2016 — 2019',
+      period: 'Mar 2016 — May 2019',
       year: '2016',
       description: 'Leading real estate extension for Salesforce platform.',
       impact: 'Custom components and CI/CD pipeline development.',
@@ -69,7 +69,7 @@ export default function Experience() {
                 transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
                 className="font-serif text-[clamp(3rem,12vw,10rem)] leading-[0.9] tracking-tight text-cream-200"
               >
-                Where I've
+                Work
               </motion.h2>
             </div>
             <div className="overflow-hidden flex items-baseline gap-4">
@@ -80,7 +80,7 @@ export default function Experience() {
                 transition={{ duration: 1, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
                 className="font-serif text-[clamp(3rem,12vw,10rem)] leading-[0.9] tracking-tight text-terracotta-400 italic"
               >
-                built
+                history
               </motion.span>
             </div>
           </div>
@@ -178,35 +178,6 @@ export default function Experience() {
           ))}
         </div>
 
-        {/* Stats row - Large numbers */}
-        <FadeIn delay={0.6}>
-          <div className="mt-32 pt-16 border-t border-cream-800/10">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-              {[
-                { value: '10+', label: 'Years Experience' },
-                { value: '4', label: 'Industries' },
-                { value: '50+', label: 'Projects Shipped' },
-                { value: '∞', label: 'Curiosity' },
-              ].map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.7 + i * 0.1, duration: 0.8 }}
-                  className="text-center md:text-left"
-                >
-                  <div className="font-serif text-5xl md:text-6xl lg:text-7xl text-cream-800/60 mb-2">
-                    {stat.value}
-                  </div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-cream-700">
-                    {stat.label}
-                  </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </FadeIn>
       </div>
     </section>
   );

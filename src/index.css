@@ -412,3 +412,33 @@ body:not(.dark) .group-hover\:text-olive-400 { color: #6b7a42; }
 body:not(.dark) nav {
   --nav-bg: rgba(253, 249, 240, 0.9);
 }
+
+/* ========================================
+   HERO SECTION - Always dark mode colors
+   (due to video background)
+   ======================================== */
+
+body:not(.dark) #hero .text-cream-100 { color: #fdf9f0; }
+body:not(.dark) #hero .text-cream-200 { color: #faf3e0; }
+body:not(.dark) #hero .text-cream-300 { color: #f5e8c8; }
+body:not(.dark) #hero .text-cream-400 { color: #edd9a8; }
+body:not(.dark) #hero .text-cream-500 { color: #e3c687; }
+body:not(.dark) #hero .text-cream-600 { color: #d4a85e; }
+body:not(.dark) #hero .text-cream-700 { color: #c08a46; }
+body:not(.dark) #hero .text-cream-800 { color: #9d6f3c; }
+body:not(.dark) #hero .text-cream-900 { color: #7f5b34; }
+
+body:not(.dark) #hero .text-terracotta-400 { color: #f27234; }
+body:not(.dark) #hero .text-terracotta-500 { color: #e05a1c; }
+
+body:not(.dark) #hero .text-olive-400 { color: #7f8f4f; }
+body:not(.dark) #hero .text-olive-500 { color: #6b7a42; }
+
+body:not(.dark) #hero .bg-olive-400 { background-color: #7f8f4f; }
+body:not(.dark) #hero .bg-olive-500 { background-color: #6b7a42; }
+
+body:not(.dark) #hero .hover\:text-cream-100:hover { color: #faf3e0; }
+body:not(.dark) #hero .hover\:text-cream-300:hover { color: #e8dcc4; }
+body:not(.dark) #hero .hover\:text-cream-400:hover { color: #d4c9ab; }
+
+body:not(.dark) #hero .bg-surface\/70 { background-color: rgba(10, 10, 8, 0.7); }

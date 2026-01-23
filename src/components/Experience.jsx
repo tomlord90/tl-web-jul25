@@ -20,7 +20,7 @@ export default function Experience() {
       role: 'Full-Stack MES Engineer',
       period: 'Dec 2021 — Jul 2025',
       year: '2021',
-      description: 'Manufacturing execution system for the world&#39;s largest copper recycler.',
+      description: 'Manufacturing execution system for the world\'s largest copper recycler.',
       impact: 'A layered, contextual user interface with RBAC. Event-driven architecture with core and reporting engines. DDD. REST APIs. Automated booking systems.',
       image: '/azeti.png',
       url: 'https://azeti.net',

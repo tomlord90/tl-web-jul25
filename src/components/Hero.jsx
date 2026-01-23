@@ -97,10 +97,10 @@ export default function Hero({ scrollToSection }) {
             className="mt-8 md:mt-12 max-w-md"
           >
             <p className="text-cream-500 leading-relaxed text-sm sm:text-base">
-              Building digital experiences with
+              Building web applications with
               <span className="text-cream-200"> Java</span>,
               <span className="text-cream-200"> TypeScript</span>, and a decade of
-              curiosity across MedTech, FinTech & IoT.
+              creativity across MedTech, FinTech & IoT.
             </p>
           </motion.div>
 

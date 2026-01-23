@@ -20,17 +20,32 @@ export default function Hero({ scrollToSection }) {
       id="hero"
       className="min-h-screen relative overflow-hidden pt-16"
     >
+      {/* Video background */}
+      <div className="absolute inset-0 z-0">
+        <video
+          autoPlay
+          loop
+          muted
+          playsInline
+          className="w-full h-full object-cover"
+        >
+          <source src="/vlc-red.mp4" type="video/mp4" />
+        </video>
+        {/* Overlay to ensure text readability */}
+        <div className="absolute inset-0 bg-surface/70" />
+      </div>
+
       {/* Background grid */}
-      <div className="absolute inset-0 grid-pattern opacity-40" />
+      <div className="absolute inset-0 grid-pattern opacity-40 z-[1]" />
 
       {/* Floating orbs */}
       <motion.div
         style={{ y: useTransform(scrollYProgress, [0, 1], [0, -200]) }}
-        className="absolute top-[10%] right-[5%] w-[200px] h-[200px] md:w-[400px] md:h-[400px] orb-terracotta opacity-50"
+        className="absolute top-[10%] right-[5%] w-[200px] h-[200px] md:w-[400px] md:h-[400px] orb-terracotta opacity-50 z-[1]"
       />
       <motion.div
         style={{ y: useTransform(scrollYProgress, [0, 1], [0, -100]) }}
-        className="absolute bottom-[20%] left-[5%] md:left-[10%] w-[150px] h-[150px] md:w-[300px] md:h-[300px] orb-olive opacity-40"
+        className="absolute bottom-[20%] left-[5%] md:left-[10%] w-[150px] h-[150px] md:w-[300px] md:h-[300px] orb-olive opacity-40 z-[1]"
       />
 
       {/* Main content */}

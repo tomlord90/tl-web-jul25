@@ -53,7 +53,7 @@ export default function Projects() {
                 Side
               </motion.h2>
             </div>
-            <div className="overflow-hidden flex items-baseline gap-4">
+            <div className="overflow-hidden flex items-baseline gap-4 pb-8">
               <motion.span
                 initial={{ y: '100%' }}
                 whileInView={{ y: 0 }}

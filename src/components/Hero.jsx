@@ -18,7 +18,7 @@ export default function Hero({ scrollToSection }) {
     <section
       ref={containerRef}
       id="hero"
-      className="min-h-screen relative overflow-hidden pt-16"
+      className="h-screen relative overflow-hidden"
     >
       {/* Video background */}
       <div className="absolute inset-0 z-0">
@@ -51,10 +51,10 @@ export default function Hero({ scrollToSection }) {
       {/* Main content */}
       <motion.div
         style={{ opacity, scale }}
-        className="relative z-10 min-h-screen flex flex-col"
+        className="relative z-10 h-full flex flex-col pt-16"
       >
         {/* Top bar - Available status only (profile is in navbar) */}
-        <div className="px-4 sm:px-6 md:px-12 lg:px-24 py-6 md:py-8">
+        <div className="px-4 sm:px-6 md:px-12 lg:px-24 py-3 md:py-4">
           <div className="flex items-center justify-end">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
@@ -109,7 +109,7 @@ export default function Hero({ scrollToSection }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1, duration: 0.8 }}
-            className="mt-8 md:mt-12 max-w-md"
+            className="mt-4 md:mt-6 max-w-md"
           >
             <p className="text-cream-500 leading-relaxed text-sm sm:text-base">
               Building web applications with
@@ -124,7 +124,7 @@ export default function Hero({ scrollToSection }) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 1.2, duration: 0.8 }}
-            className="mt-6 md:mt-8 flex flex-wrap items-center gap-4 md:gap-6"
+            className="mt-4 md:mt-6 flex flex-wrap items-center gap-4 md:gap-6"
           >
             <motion.button
               onClick={() => scrollToSection('work')}
@@ -146,16 +146,16 @@ export default function Hero({ scrollToSection }) {
         </div>
 
         {/* Bottom section with large stats */}
-        <div className="px-4 sm:px-6 md:px-12 lg:px-24 py-8 md:py-12">
+        <div className="px-4 sm:px-6 md:px-12 lg:px-24 py-4 md:py-6">
           <div className="flex items-end justify-between">
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.5, duration: 1 }}
-              className="font-mono text-[clamp(2rem,8vw,8rem)] text-cream-900 leading-none"
+              className="font-mono text-[clamp(1.5rem,5vw,5rem)] text-cream-900 leading-none"
             >
               10+
-              <span className="block text-[10px] sm:text-xs text-cream-700 mt-2 uppercase tracking-wider">Years</span>
+              <span className="block text-[10px] sm:text-xs text-cream-700 mt-1 uppercase tracking-wider">Years</span>
             </motion.div>
 
             <motion.button
@@ -178,10 +178,10 @@ export default function Hero({ scrollToSection }) {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 1.5, duration: 1 }}
-              className="text-right font-mono text-[clamp(2rem,8vw,8rem)] text-cream-900 leading-none"
+              className="text-right font-mono text-[clamp(1.5rem,5vw,5rem)] text-cream-900 leading-none"
             >
               4
-              <span className="block text-[10px] sm:text-xs text-cream-700 mt-2 uppercase tracking-wider">Industries</span>
+              <span className="block text-[10px] sm:text-xs text-cream-700 mt-1 uppercase tracking-wider">Industries</span>
             </motion.div>
           </div>
         </div>

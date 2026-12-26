@@ -5,7 +5,7 @@ const projects = [
   {
     id: 'padddel',
     name: 'padddel',
-    url: 'https://github.com/tomlord90',
+    url: 'https://padddel.tomlord.dev',
     text: 'Runs padel leagues: tournaments, players, rankings.',
     tech: 'React, TypeScript, Node.js, Zod, Zustand, RTK, Supabase, Vercel',
     Art: PadelCourt,

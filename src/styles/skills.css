@@ -133,8 +133,11 @@
     min-height: 660px;
     display: flex;
     flex-direction: column;
-    padding-top: calc(27px + clamp(64px, 8.6svh, 90px));
     --m: .72;
+  }
+
+  .skills.overlap {
+    padding-top: calc(27px + clamp(70px, 7.4svh, 78px));
   }
 
   .skills .heading {
@@ -143,7 +146,7 @@
 
   .skills .lettering {
     flex: none;
-    height: min(15.5svh, 12vw);
+    height: min(14.5svh, 12vw);
     width: auto;
   }
 
@@ -152,7 +155,7 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
-    margin-top: 3svh;
+    margin-top: 2.2svh;
   }
 
   .layers {
@@ -180,7 +183,7 @@
 
   .languages {
     padding-top: calc(var(--m)*138px + 14px);
-    padding-bottom: clamp(16px, 2.6svh, 28px);
+    padding-bottom: clamp(40px, 9svh, 110px);
     margin-top: calc(var(--m)*-138px);
     font-size: clamp(15px, 1.95svh, 18px);
   }

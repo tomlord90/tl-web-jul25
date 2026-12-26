@@ -1,0 +1,265 @@
+/* The scene is drawn twice: on the ground (.out) and inside the arrow (.in).
+   --u is one unit of a 1440 x 900 drawing, --cx its centre line. */
+.lead {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  font-size: 1.55em;
+  line-height: 1.2;
+  margin-bottom: .35em;
+}
+
+.hero {
+  color: var(--letters);
+  background: var(--grain), var(--hero);
+  background-size: 480px;
+  overflow: hidden;
+  --cx: 50vw;
+  --ax: calc(var(--cx) + 74*var(--u));
+  --ay: calc(34*var(--u));
+  --s: calc(858*var(--u));
+  z-index: 1;
+  height: 100svh;
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 0 100%);
+}
+
+.scene-stack,
+.scene {
+  position: absolute;
+  inset: 0;
+}
+
+.mover {
+  position: absolute;
+  inset: 0;
+  will-change: transform, translate;
+  animation: arrow-in 1.5s cubic-bezier(.2, 1.12, .35, 1) both;
+}
+
+.scene .lettering {
+  position: absolute;
+  left: calc(var(--cx) - 672*var(--u));
+  z-index: 0;
+}
+
+.scene .tom {
+  top: calc(86*var(--u));
+  height: calc(262*var(--u));
+}
+
+.scene .lord {
+  top: calc(352*var(--u));
+  height: calc(262*var(--u));
+}
+
+.portrait {
+  position: absolute;
+  left: calc(var(--cx) - 92*var(--u));
+  top: calc(112*var(--u));
+  width: calc(832*var(--u));
+  height: auto;
+  max-width: none;
+  z-index: 1;
+}
+
+.edge {
+  background: rgb(10 11 9/.55);
+  clip-path: polygon(calc(var(--ax) + 2px) calc(var(--ay) + 3px), calc(var(--ax) + var(--s)*0.006 + 2px) calc(var(--ay) + var(--s)*0.775 + 3px), calc(var(--ax) + var(--s)*0.178 + 2px) calc(var(--ay) + var(--s)*0.628 + 3px), calc(var(--ax) + var(--s)*0.322 + 2px) calc(var(--ay) + var(--s)*0.985 + 3px), calc(var(--ax) + var(--s)*0.478 + 2px) calc(var(--ay) + var(--s)*0.918 + 3px), calc(var(--ax) + var(--s)*0.33 + 2px) calc(var(--ay) + var(--s)*0.572 + 3px), calc(var(--ax) + var(--s)*0.6 + 2px) calc(var(--ay) + var(--s)*0.553 + 3px));
+}
+
+.arrow {
+  clip-path: polygon(calc(var(--ax)) calc(var(--ay)), calc(var(--ax) + var(--s)*0.006) calc(var(--ay) + var(--s)*0.775), calc(var(--ax) + var(--s)*0.178) calc(var(--ay) + var(--s)*0.628), calc(var(--ax) + var(--s)*0.322) calc(var(--ay) + var(--s)*0.985), calc(var(--ax) + var(--s)*0.478) calc(var(--ay) + var(--s)*0.918), calc(var(--ax) + var(--s)*0.33) calc(var(--ay) + var(--s)*0.572), calc(var(--ax) + var(--s)*0.6) calc(var(--ay) + var(--s)*0.553));
+  color: var(--ink);
+  background: none;
+}
+
+.in {
+  background: var(--grain), var(--arr);
+  background-size: 480px;
+  --tone: #d8caa9;
+  --under: var(--arr);
+}
+
+.arrow .scene {
+  will-change: transform, translate;
+  animation: arrow-back 1.5s cubic-bezier(.2, 1.12, .35, 1) both;
+}
+
+.in .portrait-light,
+[data-theme="light"] .out .portrait-light,
+[data-theme="dark"] .out .portrait-dark {
+  display: none;
+}
+
+.intro {
+  position: absolute;
+  left: calc(var(--cx) - 668*var(--u));
+  top: calc(656*var(--u));
+  width: calc(500*var(--u));
+  min-width: 330px;
+  color: var(--bone);
+  font-size: max(16px, calc(18*var(--u)));
+  z-index: 3;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-top: 1.1em;
+}
+
+.plain {
+  font-weight: 700;
+  padding: 12px 0;
+}
+
+.sky {
+  position: absolute;
+  overflow: visible;
+  left: calc(var(--cx) - 1200*var(--u));
+  top: 0;
+  width: calc(2400*var(--u));
+  height: calc(900*var(--u));
+}
+
+.sky .d {
+  fill: var(--tone);
+}
+
+.sky .g {
+  fill: var(--under);
+}
+
+.out {
+  --under: var(--hero);
+}
+
+[data-theme="dark"] .out {
+  --tone: #2b251d;
+}
+
+.portrait-shadow {
+  position: absolute;
+  left: calc(var(--cx) - 92*var(--u));
+  top: calc(112*var(--u));
+  width: calc(832*var(--u));
+  aspect-ratio: 1100/1065;
+  background: var(--under);
+  -webkit-mask: url(../assets/portrait-mask.webp) 0 0/100% 100%;
+  mask: url(../assets/portrait-mask.webp) 0 0/100% 100%;
+}
+
+[data-theme="light"] .out {
+  --tone: #ed5840;
+}
+
+.sky-phone {
+  display: none;
+}
+
+@media (min-width: 1001px) {
+  [data-theme="light"] .intro {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 1000px), (max-aspect-ratio: 1/1) {
+  .portrait-shadow {
+    left: calc(var(--cx) - 208*var(--u));
+    top: calc(274*var(--u));
+    width: calc(480*var(--u));
+  }
+}
+
+@media (min-width: 1001px) and (min-aspect-ratio: 1/1) {
+  .scene-stack {
+    top: calc(100svh - 900*var(--u));
+    bottom: auto;
+    height: calc(900*var(--u));
+  }
+
+  .intro {
+    top: calc(100svh - 244*var(--u));
+  }
+}
+
+@media (max-width: 1000px), (max-width: 1100px) and (max-aspect-ratio: 9/10) {
+  .hero {
+    --u: min(100vw / 390, max(100svh, 600px) / 844);
+    --ax: calc(var(--cx) - 132*var(--u));
+    --ay: calc(146*var(--u));
+    --s: calc(540*var(--u));
+  }
+
+  .scene .lettering {
+    left: calc(var(--cx) - 175*var(--u));
+  }
+
+  .scene .tom {
+    top: calc(80*var(--u));
+    height: calc(112*var(--u));
+  }
+
+  .scene .lord {
+    top: calc(195*var(--u));
+    height: calc(112*var(--u));
+  }
+
+  .portrait {
+    left: calc(var(--cx) - 208*var(--u));
+    top: calc(274*var(--u));
+    width: calc(480*var(--u));
+  }
+
+  .hero .btn {
+    background: var(--scrapt);
+    color: var(--scrap);
+  }
+
+  .intro {
+    left: 0;
+    right: 0;
+    top: auto;
+    bottom: 0;
+    width: auto;
+    font-size: clamp(17px, calc(17*var(--u)), 24px);
+    padding: 46px max(20px, calc(50vw - 175*var(--u))) 22px;
+    color: var(--scrapt);
+    background: var(--grain), var(--scrap);
+    background-size: 480px;
+    clip-path: polygon(0 0, 100% 30px, 100% 100%, 0 100%);
+  }
+
+  .scene-stack .sky {
+    display: none;
+  }
+
+  .sky-phone {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: calc(100% - 34px);
+    z-index: -1;
+    overflow: visible;
+  }
+
+  .sky-phone .d {
+    fill: color-mix(in srgb, var(--scrapt) 11%, var(--scrap));
+  }
+
+  .sky-phone .g {
+    fill: var(--scrap);
+  }
+}
+
+/* The arrow travels in while its contents travel back, so only the cut edge moves. */
+@keyframes arrow-in {
+  from { translate: 15vw 21svh; }
+}
+
+@keyframes arrow-back {
+  from { translate: -15vw -21svh; }
+}

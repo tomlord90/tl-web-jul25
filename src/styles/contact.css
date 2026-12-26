@@ -1,0 +1,360 @@
+/* Contact and the tiled footer share the last screen. */
+.contact {
+  color: var(--cont);
+  background: var(--grain), var(--con);
+  background-size: 480px;
+  padding: clamp(110px, 11vw, 190px) var(--pad) clamp(80px, 9vw, 150px);
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 5vw;
+  overflow: hidden;
+  --con: var(--ink);
+  display: block;
+  margin-top: -3vw;
+  clip-path: polygon(0 1.2vw, 100% 0, 100% 100%, 0 100%);
+  padding-top: clamp(90px, 8vw, 150px);
+  z-index: 2;
+}
+
+.links-out {
+  justify-items: start;
+  font-size: 20px;
+  font-weight: 700;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 26px;
+  margin: 0 0 24px;
+}
+
+.links-out a {
+  padding: 8px 0;
+}
+
+label {
+  display: block;
+  font-weight: 800;
+  font-stretch: 125%;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+input,
+textarea {
+  width: 100%;
+  font: inherit;
+  font-size: 18px;
+  background: none;
+  border: 0;
+  border-bottom: 3px solid var(--ink);
+  border-radius: 0;
+  padding: 8px 0 9px;
+  resize: vertical;
+  color: var(--bone);
+  border-color: var(--bone);
+}
+
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 0;
+  outline-color: var(--ochre);
+}
+
+[aria-invalid=true] {
+  border-bottom-style: dashed;
+}
+
+.error {
+  min-height: 36px;
+  font-size: 15px;
+  font-weight: 700;
+  padding-top: 6px;
+}
+
+.send {
+  font-size: 19px;
+  padding: 20px 34px 19px;
+  background: var(--bone);
+  color: var(--ink);
+  margin-bottom: 0;
+}
+
+.status {
+  min-height: 34px;
+  font-weight: 700;
+}
+
+footer {
+  color: var(--ink);
+  font-weight: 700;
+  position: relative;
+  overflow: hidden;
+  background: var(--bone);
+  padding: 0;
+  height: clamp(112px, 15svh, 150px);
+}
+
+.tiles {
+  display: block;
+  -webkit-mask: var(--wear) 0 0/480px;
+  mask: var(--wear) 0 0/480px;
+}
+
+.tb {
+  fill: var(--bone);
+}
+
+.tr {
+  fill: none;
+  stroke-width: 9;
+  stroke-linecap: butt;
+  stroke-linejoin: miter;
+  stroke: var(--blue);
+}
+
+.to {
+  fill: var(--ochre);
+}
+
+.tg {
+  fill: none;
+  stroke: #151613;
+  stroke-opacity: .35;
+  stroke-width: 1.6;
+}
+
+[data-theme="dark"] .contact {
+  --con: #0b0c0a;
+}
+
+.contact .heading {
+  display: flex;
+  gap: 3.4vw;
+}
+
+.contact .lettering {
+  height: auto;
+  flex: 402 1 0;
+  min-width: 0;
+}
+
+.contact .line-2 {
+  flex: 392 1 0;
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 36vw);
+  gap: 0 4vw;
+  margin-top: 3vw;
+}
+
+.bird {
+  width: 58vw;
+  height: auto;
+  margin: 0 0 0 -4vw;
+  -webkit-mask: var(--wear) 0 0/480px;
+  mask: var(--wear) 0 0/480px;
+}
+
+.bird .b {
+  fill: var(--bone);
+}
+
+.bird .a {
+  fill: var(--ochre);
+}
+
+.bird .k {
+  fill: var(--ink);
+}
+
+.wing {
+  transform-origin: 330px 420px;
+}
+
+.sent .wing {
+  animation: flap .28s steps(2, jump-none) 4 alternate;
+}
+
+form {
+  color-scheme: dark;
+}
+
+.send:hover {
+  background: var(--ochre);
+}
+
+.send:focus-visible {
+  outline-color: var(--ochre);
+}
+
+.tiles path.to:nth-of-type(2) {
+  fill: var(--red);
+}
+
+footer .tiles {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+
+footer span {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background: var(--ink);
+  color: var(--bone);
+  padding: 10px 24px 10px var(--pad);
+  clip-path: polygon(0 8%, 98% 0, 100% 100%, 0 100%);
+}
+
+.contact input:focus,
+.contact textarea:focus,
+.contact input:focus-visible,
+.contact textarea:focus-visible {
+  outline: 3px solid transparent;
+  border-bottom-color: var(--ochre);
+  box-shadow: 0 2px 0 var(--ochre);
+}
+
+@media (max-width: 760px) {
+  .contact {
+    padding-top: 80px;
+    margin-top: -22px;
+  }
+
+  .contact .heading {
+    display: block;
+  }
+
+  .contact .lettering {
+    width: 92%;
+    height: auto;
+  }
+
+  .contact .line-2 {
+    margin-top: 12px;
+  }
+
+  .columns {
+    display: block;
+  }
+
+  .bird {
+    width: 112vw;
+    margin: 14px 0 20px -12vw;
+  }
+}
+
+@media (max-width: 1000px), (max-aspect-ratio: 1/1) {
+  .contact {
+    min-height: 100svh;
+  }
+}
+
+@media (min-width: 1001px) and (min-aspect-ratio: 1/1) {
+  .contact {
+    margin-top: -1.2vw;
+    height: calc(100svh - clamp(112px, 15svh, 150px) + 1.2vw);
+    min-height: 560px;
+    padding: calc(1.2vw + clamp(66px, 8.4svh, 84px)) var(--pad) 0;
+    overflow: hidden;
+  }
+
+  .contact .heading {
+    gap: 2.6vw;
+  }
+
+  .contact .lettering {
+    flex: none;
+    height: min(15svh, 11.4vw);
+    width: auto;
+  }
+
+  .columns {
+    margin-top: 2.4svh;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 40vw);
+  }
+
+  .bird {
+    width: min(56vw, 88svh);
+    margin: 0 0 0 -2vw;
+  }
+
+  .links-out {
+    margin-bottom: 1.6svh;
+    font-size: 18px;
+  }
+
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 28px;
+    grid-template-areas: "a b" "c d" "e f" "g g" "h h" "i i" "j s";
+  }
+
+  form > :nth-child(1) {
+    grid-area: a;
+  }
+
+  form > :nth-child(2) {
+    grid-area: c;
+  }
+
+  form > :nth-child(3) {
+    grid-area: e;
+  }
+
+  form > :nth-child(4) {
+    grid-area: b;
+  }
+
+  form > :nth-child(5) {
+    grid-area: d;
+  }
+
+  form > :nth-child(6) {
+    grid-area: f;
+  }
+
+  form > :nth-child(7) {
+    grid-area: g;
+  }
+
+  form > :nth-child(8) {
+    grid-area: h;
+  }
+
+  form > :nth-child(9) {
+    grid-area: i;
+  }
+
+  form > .status {
+    grid-area: s;
+    align-self: center;
+  }
+
+  form > .send {
+    grid-area: j;
+    justify-self: start;
+  }
+
+  .error {
+    min-height: 28px;
+    padding-top: 4px;
+  }
+
+  textarea {
+    height: 14svh;
+    resize: none;
+  }
+
+  .send {
+    padding: 17px 34px 16px;
+  }
+}
+
+@keyframes flap {
+  to { transform: rotate(-16deg); }
+}

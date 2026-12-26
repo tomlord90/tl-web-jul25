@@ -1,0 +1,249 @@
+:root {
+  --ink: #15120f;
+  --bone: #ebe0c8;
+  --green: #0f6b4a;
+  --pink: #e8a02c;
+  --ochre: #e8a02c;
+  --red: #e8412a;
+  --blue: #2347b5;
+  --night: #14225c;
+  --k: #15120f;
+  --m: 1;
+  --grain: url(../assets/grain.webp);
+  --wear: url(../assets/wear.webp);
+  --u: min(100vw / 1440, 100svh / 900);
+  --pad: clamp(20px, 3.4vw, 64px);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --page: var(--bone);
+  --text: var(--ink);
+  --hero: var(--red);
+  --arr: var(--bone);
+  --letters: var(--bone);
+  --scrap: var(--ink);
+  --scrapt: var(--bone);
+  --con: var(--ink);
+  --cont: var(--bone);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #1a1b18;
+  --text: var(--bone);
+  --hero: #15120f;
+  --arr: var(--bone);
+  --letters: var(--bone);
+  --scrap: var(--bone);
+  --scrapt: var(--ink);
+  --con: var(--green);
+  --cont: var(--bone);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font: 500 17px/1.45 "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  font-stretch: 100%;
+  color: var(--text);
+  background: var(--grain), var(--page);
+  background-size: 480px;
+  overflow-x: clip;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 2px;
+  text-underline-offset: .22em;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h3,
+.home {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -.01em;
+}
+
+.btn {
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -.01em;
+  display: inline-block;
+  border: 0;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 16px;
+  font-family: inherit;
+  line-height: 1;
+  padding: 17px 22px 16px;
+  background: var(--bone);
+  color: var(--ink);
+  clip-path: polygon(0 4%, 99% 0, 100% 95%, 1.5% 100%);
+  transition: transform .1s;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 30;
+  background: var(--scrap);
+  color: var(--scrapt);
+  padding: 12px 16px;
+}
+
+.skip:focus {
+  top: 12px;
+}
+
+section {
+  position: relative;
+  scroll-margin-top: 0 !important;
+}
+
+.lettering {
+  fill: currentColor;
+  overflow: visible;
+  -webkit-mask: var(--wear) 0 0/480px;
+  mask: var(--wear) 0 0/480px;
+}
+
+.btn:hover {
+  transform: translate(-1px, -2px);
+}
+
+.btn:active {
+  transform: translate(1px, 2px);
+}
+
+.btn:focus-visible {
+  clip-path: none;
+}
+
+.tech {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--p);
+  color: var(--t);
+  padding: 84px var(--pad) 48px;
+}
+
+.panel > * {
+  position: relative;
+  z-index: 4;
+}
+
+.panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: var(--grain);
+  background-size: 480px;
+}
+
+.panel > .picture {
+  z-index: 1;
+}
+
+.overlap {
+  margin-top: -9px;
+}
+
+.picture {
+  display: block;
+  -webkit-mask: var(--wear) 0 0/480px;
+  mask: var(--wear) 0 0/480px;
+}
+
+.panel .a {
+  fill: var(--a);
+}
+
+.panel .b {
+  fill: var(--b);
+}
+
+.panel .c {
+  fill: var(--c);
+}
+
+.panel .k {
+  fill: var(--kk, #15120f);
+}
+
+.panel .pp {
+  fill: var(--p);
+}
+
+#skills {
+  scroll-margin-top: -27px !important;
+}
+
+#projects,
+#hobbies {
+  scroll-margin-top: -9px !important;
+}
+
+@media (max-width: 820px) {
+  :root {
+    --m: .5;
+  }
+
+  .panel {
+    padding-top: 64px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before {
+    transition: none !important;
+    animation: none !important;
+  }
+}

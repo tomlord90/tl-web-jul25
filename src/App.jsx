@@ -1,61 +1,48 @@
-import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Skills from './components/Skills';
-import Experience from './components/Experience';
+import Work from './components/Work';
 import Projects from './components/Projects';
+import Hobbies from './components/Hobbies';
 import Contact from './components/Contact';
+import Footer from './components/Footer';
 
 function App() {
-  const [darkMode, setDarkMode] = useState(() => {
-    const saved = localStorage.getItem('darkMode');
-    return saved !== null ? JSON.parse(saved) : true;
-  });
+  // index.html sets the theme before the first paint.
+  const [theme, setTheme] = useState(() => document.documentElement.dataset.theme);
 
+  // The browser looks for the #section before React has drawn it, so go there now.
   useEffect(() => {
-    if (darkMode) {
-      document.documentElement.classList.add('dark');
-      document.body.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-      document.body.classList.remove('dark');
-    }
-
-    localStorage.setItem('darkMode', JSON.stringify(darkMode));
-  }, [darkMode]);
+    const target = document.getElementById(window.location.hash.slice(1));
+    target?.scrollIntoView({ behavior: 'instant' });
+  }, []);
 
   const toggleTheme = () => {
-    setDarkMode(!darkMode);
-  };
-
-  const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.dataset.theme = next;
+    try {
+      localStorage.setItem('theme', next);
+    } catch {
+      // Storage can be blocked. The switch still works for this visit.
     }
+    setTheme(next);
   };
 
   return (
-    <div className="min-h-screen relative noise">
-      <Navbar
-        darkMode={darkMode}
-        toggleTheme={toggleTheme}
-        scrollToSection={scrollToSection}
-      />
-
-      <motion.main
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-      >
-        <Hero scrollToSection={scrollToSection} />
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <Navbar theme={theme} toggleTheme={toggleTheme} />
+      <main id="main">
+        <Hero theme={theme} />
         <Skills />
-        <Experience />
+        <Work />
         <Projects />
+        <Hobbies />
         <Contact />
-      </motion.main>
-    </div>
+      </main>
+      <Footer />
+    </>
   );
 }
 
